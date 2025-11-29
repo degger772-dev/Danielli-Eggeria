@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Danielli Eggeria Noir Countdown</title>
+
+<style>
+    :root {
+        --gold: #d4af37;
+        --bg: #000000;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--gold);
+        font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0;
+        text-align: center;
+        padding-bottom: 60px;
+    }
+
+    .wrapper {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 24px 16px 32px;
+    }
+
+    .brand {
+        font-family: "Cinzel", serif;
+        font-size: 1.4rem;
+        letter-spacing: 2px;
+        margin-top: 10px;
+    }
+
+    .subline {
+        font-size: 0.9rem;
+        opacity: 0.8;
+        margin-top: 4px;
+    }
+
+    .headline {
+        font-size: 1rem;
+        margin-top: 16px;
+        opacity: 0.9;
+    }
+
+    .timer {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .time-block {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(212, 175, 55, 0.55);
+        border-radius: 12px;
+        padding: 10px 8px;
+        min-width: 68px;
+    }
+
+    .time-value {
+        font-size: 1.4rem;
+        font-weight: 600;
+    }
+
+    .time-label {
+        font-size: 0.7rem;
+        opacity: 0.8;
+        margin-top: 4px;
+    }
+
+    .hoodie {
+        width: 70%;
+        max-width: 260px;
+        margin-top: 30px;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    }
+
+    .description {
+        margin-top: 34px;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .button {
+        margin-top: 36px;
+        display: inline-block;
+        padding: 14px 22px;
+        border: 1px solid var(--gold);
+        border-radius: 12px;
+        color: var(--gold);
+        font-size: 1rem;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .button:hover {
+        background: rgba(212, 175, 55, 0.12);
+    }
+
+    .calendar-hint {
+        margin-top: 12px;
+        font-size: 0.8rem;
+        opacity: 0.7;
+    }
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+    <div class="brand">DANIELLI EGGERIA NOIR</div>
+    <div class="subline">Limited Drop • 07. April 2026 • 18:00</div>
+    <div class="headline">Neue Kollektion erscheint in:</div>
+
+    <div class="timer" id="timer">
+        <div class="time-block">
+            <div class="time-value" id="days">000</div>
+            <div class="time-label">Tage</div>
+        </div>
+        <div class="time-block">
+            <div class="time-value" id="hours">00</div>
+            <div class="time-label">Stunden</div>
+        </div>
+        <div class="time-block">
+            <div class="time-value" id="minutes">00</div>
+            <div class="time-label">Minuten</div>
+        </div>
+        <div class="time-block">
+            <div class="time-value" id="seconds">00</div>
+            <div class="time-label">Sekunden</div>
+        </div>
+    </div>
+
+    <img src="Image.png" class="hoodie" alt="Danielli Eggeria Noir Hoodie">
+
+    <div class="description">
+        Die Danielli Eggeria Noir Kollektion steht für Eleganz, Stärke und zeitlosen Stil.<br>
+        Dieses Design wurde persönlich von <b>Daniel Egger</b> entwickelt.<br>
+        Mit Liebe zum Detail und dem Anspruch, ein luxuriöses Statement Piece zu schaffen.<br><br>
+        <b>Vielen Dank für deinen Support!</b><br>
+        Mit freundlichen Grüßen<br>
+        <b>Daniel Egger</b>
+    </div>
+
+    <!-- Button mit absoluter URL zur calendar.html -->
+    <a class="button" href="https://danielli-eggeria.netlify.app/calendar.html">
+        Erinnerung zum Drop setzen
+    </a>
+
+    <div class="calendar-hint">
+        Nach dem Klick bitte auf „Öffnen in Kalender“ tippen.
+    </div>
+</div>
+
+<script>
+    const targetDate = new Date("2026-04-07T18:00:00").getTime();
+
+    function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+            document.getElementById("days").textContent = "000";
+            document.getElementById("hours").textContent = "00";
+            document.getElementById("minutes").textContent = "00";
+            document.getElementById("seconds").textContent = "00";
+            return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        document.getElementById("days").textContent = String(days).padStart(3, "0");
+        document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
